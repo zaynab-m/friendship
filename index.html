@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a1a78">
+  <title>Het Saida & Zay Vriendschapsmuseum</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Cpath fill='%231f5bff' d='M0 0C20-60 60-90 95-75 90-30 60 0 0 5zM0 8C50 5 80 25 60 65 35 90 10 50 0 12zM0 0C-20-60-60-90-95-75-90-30-60 0 0 5zM0 8C-50 5-80 25-60 65-35 90-10 50 0 12z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dicht">
+
+  <!-- De morpho: één vleugel, die in vlinders.js gespiegeld wordt tot een hele vlinder -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="glans" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="170" y2="20">
+        <stop offset="0" stop-color="#0c2fc0"/><stop offset=".3" stop-color="#1f5bff"/>
+        <stop offset=".52" stop-color="#4be3ea"/><stop offset=".72" stop-color="#2a6bff"/>
+        <stop offset="1" stop-color="#0b1f8f"/>
+      </linearGradient>
+      <linearGradient id="glans-groot" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="170" y2="20" spreadMethod="reflect">
+        <stop offset="0" stop-color="#0c2fc0"/><stop offset=".3" stop-color="#1f5bff"/>
+        <stop offset=".5" stop-color="#5cf0ee"/><stop offset=".7" stop-color="#2a6bff"/>
+        <stop offset="1" stop-color="#0b1f8f"/>
+      </linearGradient>
+      <g id="vleugel-rand">
+        <path d="M2 106C50 112 108 112 140 117 161 131 160 161 143 185 127 207 101 214 80 206 48 194 16 150 2 118Z" fill="#080c2b"/>
+        <path d="M2 93C20 50 70 8 150 6 178 5 193 14 188 31 182 62 161 93 138 113 100 125 40 119 2 106Z" fill="#0a0f33"/>
+      </g>
+      <g id="vleugel-blauw">
+        <path d="M3 108C46 115 92 117 117 123 131 137 127 157 115 172 103 188 87 192 74 186 47 174 17 142 3 116Z"/>
+        <path d="M3 96C24 62 70 27 133 21 150 19 158 27 152 41 144 65 126 88 108 102 74 111 34 109 3 103Z"/>
+      </g>
+      <g id="vleugel-nerf">
+        <path d="M3 99C50 74 100 45 148 26M3 100C50 84 96 66 143 56M3 101C46 94 92 88 124 86M3 110C46 122 90 136 124 146M3 111C36 130 74 156 104 182M3 112C26 136 50 160 78 187" fill="none" stroke="#071252" stroke-width="1.6" opacity=".55"/>
+        <path d="M8 93C34 60 76 34 130 24 92 42 50 66 8 100Z" fill="#fff" opacity=".22"/>
+        <g fill="#f4fbff"><circle cx="170" cy="22" r="4"/><circle cx="172" cy="38" r="3.4"/><circle cx="165" cy="55" r="3"/><circle cx="155" cy="72" r="2.8"/><circle cx="143" cy="88" r="2.6"/><circle cx="142" cy="134" r="2.8"/><circle cx="143" cy="151" r="2.8"/><circle cx="135" cy="169" r="2.8"/><circle cx="121" cy="186" r="2.8"/><circle cx="102" cy="198" r="2.8"/></g>
+      </g>
+      <g id="vleugel"><use href="#vleugel-rand"/><use href="#vleugel-blauw" fill="url(#glans)"/><use href="#vleugel-nerf"/></g>
+      <g id="vleugel-groot"><use href="#vleugel-rand"/><use href="#vleugel-blauw" fill="url(#glans-groot)"/><use href="#vleugel-nerf"/></g>
+    </defs>
+  </svg>
+
+  <!-- De dichte museumdeuren met het kaartje -->
+  <div id="deuren" role="dialog" aria-modal="true" aria-label="Entree van het museum">
+    <div class="deur links" aria-hidden="true"><svg viewBox="0 0 200 220"><use href="#vleugel-groot"/></svg></div>
+    <div class="deur rechts" aria-hidden="true"><svg viewBox="0 0 200 220"><use href="#vleugel-groot"/></svg></div>
+    <div id="balie"></div>
+  </div>
+
+  <div id="museum" inert>
+    <header class="balk">
+      <a href="#entree" class="merk"></a>
+      <a href="#plattegrond" class="naar-plattegrond">Plattegrond</a>
+    </header>
+    <main id="zalen"></main>
+    <footer id="voet"></footer>
+  </div>
+
+  <dialog id="lichtbak" aria-label="Foto in het groot">
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="sluit" type="button" aria-label="Sluiten">×</button>
+    <button class="vorige" type="button" aria-label="Vorige foto">‹</button>
+    <button class="volgende" type="button" aria-label="Volgende foto">›</button>
+  </dialog>
+
+  <div id="melding" role="status"></div>
+
+  <noscript><p class="geen-js">Dit museum heeft JavaScript nodig om de deuren te openen.</p></noscript>
+
+  <script src="data.js"></script>
+  <script src="js/vlinders.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
