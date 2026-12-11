@@ -1,9 +1,0 @@
-.DS_Store
-.idea/
-__pycache__/
-
-# Grote originele fotos blijven op je eigen computer
-originelen/*/*
-!originelen/*/.gitkeep
-/site/
-.claude/
