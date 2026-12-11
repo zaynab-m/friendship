@@ -46,15 +46,6 @@
     return `<i class="ster decor" style="--maat:${12 + ((i * 7) % 16)}px;left:${links}%;top:${((i + 0.5) / n) * 96}%;animation-delay:-${(i * 1.3) % 5}s"></i>`;
   }).join("");
 
-  const iconen = {
-    code: '<path d="M14 20h52v36H14zM6 64h68M32 30l-9 8 9 8M48 30l9 8-9 8M43 28l-6 20"/>',
-    master: '<path d="M40 18 6 34l34 16 34-16zM20 41v15c10 9 30 9 40 0V41M74 34v20M74 54l-4 10h8z"/>',
-    ringen: '<circle cx="30" cy="48" r="19"/><circle cx="51" cy="48" r="19"/><path d="m23 21 7 8 7-8-4-6h-6zM23 21h14"/>',
-    sleutel: '<path d="M10 40 40 14l30 26M18 34v34h44V34"/><circle cx="40" cy="42" r="7"/><path d="M40 49v15M40 56h6M40 62h5"/>',
-  };
-  const icoon = (naam) => iconen[naam]
-    ? `<svg class="icoon" viewBox="0 0 80 80" aria-hidden="true">${iconen[naam]}</svg>` : vlinder();
-
   const skyline = `
     <svg class="decor skyline" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <path fill="#b8622c" opacity=".55" d="M0 420V300h40v-50h46v40h30v-90h34v70h40v-40h44v50h30V210l26-22 26 22v60h40v-80h38v100h34v-60h44v70h150v-70h36v-50h30v60h34V190h44v90h36v-60l22-30 22 30v60h38v-90h46v70h30v-50h42v70h38v-40h50v180z"/>
@@ -75,6 +66,7 @@
     { id: "tijdlijn", data: M.tijdlijn },
     { id: "dubai", data: M.dubai },
     { id: "popster", data: M.popster },
+    { id: "bioscoop", data: M.bioscoop },
     { id: "trots", data: M.trots },
     { id: "gedicht", data: M.gedicht },
   ];
@@ -131,6 +123,19 @@
     <section class="zaal donker" id="popster">
       <i class="decor spots"></i>
       ${zaalkop(M.popster, 4)}
+      ${M.popster.muziek?.length ? `
+      <div class="platen">
+        <h3>${esc(M.popster.muziekTitel)}</h3>
+        <div class="singles">${M.popster.muziek.map((n, i) => `
+          <div class="single" data-nummer="${i}">
+            <div class="speler"><button type="button" aria-label="Speel ${esc(n.titel)} van ${esc(n.artiest)}">
+              <i class="plaat"></i><span class="speel" aria-hidden="true"></span></button></div>
+            <p class="nummer">${esc(n.titel)}</p>
+            <p>${esc(n.artiest)}</p>
+            <a href="https://www.youtube.com/watch?v=${esc(n.youtube)}" target="_blank" rel="noopener">Open in YouTube</a>
+          </div>`).join("")}
+        </div>
+      </div>` : ""}
       <div class="rek">${M.popster.albums.map((a) => `
         <article class="album">
           <div class="hoes"><i class="plaat"></i>
@@ -143,21 +148,35 @@
       </div>
     </section>
 
-    <section class="zaal licht" id="trots">
-      ${zaalkop(M.trots, 5)}
-      <div class="plaquettes">${M.trots.awards.map((a) => `
-        <article class="plaquette"><div>
-          ${icoon(a.icoon)}
-          <div><h3>${esc(a.titel)}</h3>
-          <p class="voor">${esc(a.voor)}</p>
-          <p>${esc(a.tekst)}</p></div>
-        </div></article>`).join("")}
+    <section class="zaal donker" id="bioscoop">
+      ${zaalkop(M.bioscoop, 5)}
+      <div class="theater">
+        <div class="programma" role="group" aria-label="Kies een film">${M.bioscoop.films.map((f, i) => `
+          <button type="button" class="filmkaart" data-film="${i}" aria-pressed="${i === 0}">
+            <small>${esc(f.genre)}</small><b>${esc(f.titel)}</b><span>${esc(f.regel)}</span>
+          </button>`).join("")}
+        </div>
+        <div class="podium">
+          <p class="lichtbord" aria-live="polite"><small>${esc(M.bioscoop.nuTeZien)}</small><b></b></p>
+          <div class="doek">
+            <video playsinline preload="none"></video>
+            <i class="gordijn links"></i><i class="gordijn rechts"></i>
+            <button type="button" class="knop start"></button>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <section class="zaal licht" id="trots">
+      ${zaalkop(M.trots, 6)}
+      <div class="kast"><ul>${M.trots.redenen.map((t) => `
+        <li>${vlinder()}<h3>${esc(t.titel)}</h3><p>${esc(t.tekst)}</p></li>`).join("")}
+      </ul></div>
     </section>
 
     <section class="zaal donker" id="gedicht">
       ${sterren(14)}
-      ${zaalkop(M.gedicht, 6)}
+      ${zaalkop(M.gedicht, 7)}
       <div class="strofes">${M.gedicht.strofes.map((s) => `
         <p class="strofe">${s.map((r, i) => `<span style="--i:${i}">${esc(r)}</span>`).join("\n")}</p>`).join("")}
       </div>
@@ -245,9 +264,79 @@
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) toon(nu + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
+  // ---------- Muziek ----------
+  // De speler van YouTube laadt pas na een klik. Er speelt altijd maar één plaat.
+
+  let draait = null;
+  const stopPlaat = () => {
+    if (draait) draait.frame.replaceWith(draait.knop);
+    draait = null;
+  };
+  $$(".single button").forEach((knop) => {
+    knop.onclick = () => {
+      const n = M.popster.muziek[knop.closest(".single").dataset.nummer];
+      stopPlaat();
+      sluitGordijn();
+      const frame = document.createElement("iframe");
+      frame.title = `${n.titel} van ${n.artiest}`;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.referrerPolicy = "strict-origin-when-cross-origin"; // zonder referrer weigert YouTube
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(n.youtube)}?autoplay=1&playsinline=1&rel=0`;
+      knop.replaceWith(frame);
+      draait = { frame, knop };
+    };
+  });
+
+  // ---------- Bioscoop ----------
+
+  const doek = $(".doek");
+  const film = $("video", doek);
+  const startKnop = $(".start", doek);
+
+  function sluitGordijn() {
+    film.pause();
+    film.controls = false;
+    doek.classList.remove("open");
+  }
+
+  function kiesFilm(i) {
+    const f = M.bioscoop.films[i];
+    sluitGordijn();
+    film.src = f.video;
+    film.setAttribute("aria-label", f.titel);
+    $(".lichtbord b").textContent = f.titel;
+    startKnop.textContent = M.bioscoop.start;
+    $$(".filmkaart").forEach((k, n) => k.setAttribute("aria-pressed", n === i));
+  }
+
+  function startFilm() {
+    stopPlaat();
+    film.controls = true;
+    doek.classList.add("open");
+    film.play().catch(() => { /* de bezoeker kan zelf op play drukken */ });
+  }
+
+  kiesFilm(0);
+  startKnop.onclick = startFilm;
+  film.addEventListener("ended", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    sluitGordijn();
+    startKnop.textContent = M.bioscoop.nogEens;
+    film.load(); // terug naar het begin, ook als de server niet kan spoelen
+  });
+  $$(".filmkaart").forEach((kaart) => {
+    kaart.onclick = () => {
+      kiesFilm(Number(kaart.dataset.film));
+      $(".podium").scrollIntoView({ block: "center", behavior: rustig.matches ? "auto" : "smooth" });
+      startFilm();
+    };
+  });
+  // Loopt ze de zaal uit, dan pauzeert de film.
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) film.pause(); }).observe($("#bioscoop"));
+
   // ---------- Beweging ----------
 
-  [["#entree", 3], ["#zaal1", 3], ["#tijdlijn", 5], ["#dubai", 3], ["#popster", 3], ["#trots", 2], ["#gedicht", 5], ["#uitgang", 5]]
+  [["#entree", 3], ["#zaal1", 3], ["#tijdlijn", 5], ["#dubai", 3], ["#popster", 3], ["#bioscoop", 2], ["#trots", 2], ["#gedicht", 5], ["#uitgang", 5]]
     .forEach(([id, n]) => fladder($(id), n));
   glans();
 

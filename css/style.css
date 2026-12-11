@@ -126,6 +126,7 @@ button { cursor: pointer; }
 .kamers a:hover { background: var(--elektrisch); }
 /* deuropening tussen twee kamers */
 .kamers a::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 38px; height: 6px; translate: -50%; background: #1441cf; }
+.kamers a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .kamers b { font: 700 34px/1 var(--titel); color: var(--goud-licht); }
 .kamers span { font: 500 18px/1.2 var(--titel); overflow-wrap: break-word; }
 .kamers small { display: block; font: 400 15px/1.35 var(--tekst); margin-top: 3px; }
@@ -207,17 +208,54 @@ button.lijst:hover { transform: translateY(-4px); }
 .album h3 { font-size: 24px; margin: 22px 0 2px; }
 .album p { font-size: 16.5px; line-height: 1.45; }
 
+/* Muziek */
+.platen { margin-bottom: clamp(52px, 8vw, 84px) !important; }
+.platen > h3 { font-size: clamp(28px, 6.6vw, 40px); margin-bottom: 22px; }
+.singles { display: grid; gap: 36px; }
+.speler { aspect-ratio: 16 / 9; background: linear-gradient(150deg, #0a1a78, var(--nacht)); border: 8px solid; border-image: var(--verguld) 1; overflow: hidden; margin-bottom: 14px; }
+.speler button, .speler iframe { display: block; position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+.speler .plaat { top: 50%; right: auto; left: 50%; width: auto; height: 88%; translate: -50% -50%; }
+.speel { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; translate: -50% -50%; border-radius: 50%; background: var(--creme); }
+.speel::after { content: ""; position: absolute; left: 26px; top: 20px; border-left: 22px solid var(--kobalt); border-block: 14px solid transparent; }
+.nummer { font: 700 25px/1.2 var(--titel); }
+.single a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 4px; }
+
+/* Bioscoop */
+#bioscoop { background: radial-gradient(90% 60% at 50% 70%, #5c0c33, #2a0620 75%); --plint: #170312; }
+.theater { display: grid; gap: 40px; }
+.programma { display: grid; gap: 14px; align-content: center; }
+/* filmkaartjes met uitgeponste hoekjes */
+.filmkaart { display: block; width: 100%; padding: 16px 24px 17px; border: 0; text-align: left; color: var(--inkt); background: var(--creme); -webkit-mask: radial-gradient(circle at 0 50%, #0000 10px, #000 10.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 10px, #000 10.5px) right / 51% 100% no-repeat; mask: radial-gradient(circle at 0 50%, #0000 10px, #000 10.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 10px, #000 10.5px) right / 51% 100% no-repeat; transition: background .3s; }
+.filmkaart[aria-pressed="true"] { background: var(--goud-licht); }
+.filmkaart:focus-visible { outline-offset: -5px; outline-color: var(--elektrisch); }
+.filmkaart small { display: block; font-size: 15px; color: #7a1244; font-weight: 500; }
+.filmkaart b { display: block; font: 700 23px/1.2 var(--titel); margin: 1px 0 4px; }
+.filmkaart span { display: block; font-size: 16px; line-height: 1.4; }
+.podium { width: min(100%, 380px); margin-inline: auto; }
+.lichtbord { position: relative; padding: 20px 22px; text-align: center; color: var(--inkt); background: #fffaf0; border: 14px solid #8d1450; outline: 3px solid var(--goud); }
+/* lampjes rond het lichtbord */
+.lichtbord::before { content: ""; position: absolute; inset: -14px; padding: 14px; background: radial-gradient(circle, #fff6cf 0 3px, #f3c95a 3.5px 4.5px, transparent 5px) 0 0 / 14px 14px round; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.lichtbord small { display: block; font-size: 15px; }
+.lichtbord b { display: block; min-height: 2.2em; display: grid; place-items: center; font: 700 24px/1.1 var(--titel); }
+.doek { position: relative; aspect-ratio: 9 / 16; max-height: 78vh; margin: 14px auto 0; overflow: hidden; background: #000; border: 6px solid; border-image: var(--verguld) 1; }
+.doek video { width: 100%; height: 100%; object-fit: contain; }
+.gordijn { position: absolute; top: 0; bottom: 0; width: 50.5%; background: linear-gradient(transparent 88%, rgba(0, 0, 0, .45)), repeating-linear-gradient(90deg, #6d0c3a 0, #b01c62 14px, #8d1450 22px, #560830 34px); transition: transform 1.3s cubic-bezier(.6, 0, .3, 1); pointer-events: none; }
+.gordijn.links { left: 0; transform-origin: 0 50%; }
+.gordijn.rechts { right: 0; transform-origin: 100% 50%; }
+.doek.open .gordijn { transform: scaleX(0); }
+.doek .start { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max-content; background: var(--creme); color: var(--inkt); transition: opacity .3s, visibility .3s; }
+.doek.open .start { opacity: 0; visibility: hidden; }
+
 /* Muur van Trots */
 #trots { background: linear-gradient(#f8f0e0, #efe0c0); --plint: #e0cfa6; }
-.plaquettes { display: grid; gap: 26px; }
-.plaquette { position: relative; padding: 12px; border-radius: 6px; background: var(--verguld); box-shadow: 0 16px 26px -12px rgba(60, 40, 5, .6); }
-.plaquette > div { position: relative; height: 100%; padding: 34px 28px 32px; border-radius: 3px; background: linear-gradient(130deg, #0a1a78, #1239d6 55%, #0c27a0); color: #fff; box-shadow: inset 0 3px 8px rgba(4, 6, 34, .6); }
-/* vier schroefjes */
-.plaquette > div::after { content: ""; position: absolute; inset: 9px; pointer-events: none; background: radial-gradient(circle 4px, var(--goud-licht) 92%, transparent) 0 0 / 10px 10px no-repeat, radial-gradient(circle 4px, var(--goud-licht) 92%, transparent) 100% 0 / 10px 10px no-repeat, radial-gradient(circle 4px, var(--goud-licht) 92%, transparent) 0 100% / 10px 10px no-repeat, radial-gradient(circle 4px, var(--goud-licht) 92%, transparent) 100% 100% / 10px 10px no-repeat; }
-.plaquette .icoon { width: 76px; height: 76px; margin-bottom: 18px; fill: none; stroke: var(--goud-licht); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.plaquette h3 { font-size: clamp(27px, 6.6vw, 34px); margin-bottom: 6px; color: var(--goud-licht); }
-.plaquette .voor { font-weight: 500; font-size: 18px; margin-bottom: 10px; }
-.plaquette .vlinder { --maat: 130px; margin-bottom: 20px; }
+.kast { padding: clamp(12px, 2vw, 20px); background: var(--verguld); border-radius: 4px; box-shadow: 0 24px 40px -18px rgba(60, 40, 5, .7); }
+.kast ul { display: grid; gap: 2px; background: #cfb679; box-shadow: 0 0 0 2px #7d5c1d; }
+.kast li { padding: 40px 24px 44px; text-align: center; background: linear-gradient(160deg, #fffdf6, #f6edd8); box-shadow: inset 0 6px 14px -4px rgba(60, 40, 5, .35); }
+.kast .vlinder { --maat: min(62%, 210px); margin: 0 auto 26px; }
+/* gouden speld door de vlinder */
+.kast .vlinder::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 44%; width: 11px; height: 11px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff7d8, #c39a45 60%, #7d5c1d); }
+.kast h3 { font-size: clamp(28px, 7vw, 36px); margin-bottom: 8px; }
+.kast p { max-width: 21em; margin-inline: auto; font-size: 18px; line-height: 1.5; }
 
 /* Gedicht */
 #gedicht { background: radial-gradient(120% 60% at 50% 30%, #10239a, var(--nacht) 75%); }
@@ -263,11 +301,9 @@ button.lijst:hover { transform: translateY(-4px); }
   .kamers { grid-template-columns: repeat(3, 1fr); }
   .kamers a { min-height: 170px; padding: 20px; }
   .kamers span { font-size: 22px; }
-  .plaquettes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plaquette:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .plaquette:last-child:nth-child(odd) > div { display: grid; grid-template-columns: auto 1fr; column-gap: 40px; align-items: center; padding: 40px 44px; }
-  .plaquette:last-child:nth-child(odd) .vlinder { --maat: 250px; margin: 0; }
   .gastenboek { padding: 44px 52px; }
+  .singles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kast ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #lichtbak .vorige, #lichtbak .volgende { top: 50%; bottom: auto; }
   #lichtbak .vorige { left: 18px; }
   #lichtbak .volgende { right: 18px; }
@@ -276,6 +312,8 @@ button.lijst:hover { transform: translateY(-4px); }
 @media (min-width: 900px) {
   .gevel { grid-template-columns: 1.25fr 1fr; gap: 70px; }
   .gevel h1 { font-size: clamp(38px, 4.5vw, 60px); }
+  .kast ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .theater { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 72px; align-items: center; }
   .mijlpaal { padding-bottom: 110px; }
   .mijlpaal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 64px; }
   .mijlpaal > .reeks { margin-top: 0; }
@@ -298,7 +336,7 @@ button.lijst:hover { transform: translateY(-4px); }
   .ster { opacity: .7; }
 }
 
-/* Vlinders in lijsten, hoezen en plaquettes ademen rustig in plaats van te flapperen */
-.leeg .vlinder, .plaquette .vlinder { --slag: 3.2s; }
-:is(.leeg, .plaquette) .vlinder svg:first-child { animation-name: adem-l; }
-:is(.leeg, .plaquette) .vlinder svg:last-of-type { animation-name: adem-r; }
+/* Vlinders in lijsten, hoezen en de vitrinekast ademen rustig in plaats van te flapperen */
+.leeg .vlinder, .kast .vlinder { --slag: 3.2s; }
+:is(.leeg, .kast) .vlinder svg:first-child { animation-name: adem-l; }
+:is(.leeg, .kast) .vlinder svg:last-of-type { animation-name: adem-r; }

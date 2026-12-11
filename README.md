@@ -11,7 +11,7 @@ css/style.css            vormgeving
 js/vlinders.js           fladderen, glans en vlinderregen
 js/app.js                bouwt de zalen, lightbox, kaartje en easter eggs
 images/                  de verkleinde foto's die online komen
-  entree/ zaal1/ tijdlijn/ dubai/ popster/
+  entree/ zaal1/ tijdlijn/ dubai/ popster/ bioscoop/
 originelen/              hier zet je grote foto's neer (gaan niet mee in git)
 tools/verklein-fotos.py  maakt van originelen/ kleine WebP's in images/
 tools/maak-site.sh       maakt de map site/ om te uploaden
@@ -67,7 +67,7 @@ Bestaat een bestand nog niet, dan hangt er automatisch een vlinder-placeholder.
 avconvert -s ~/Downloads/VIDEO.MOV -o images/tijdlijn/video.mp4 -p Preset960x540
 ```
 
-Geef het blokje in `data.js` dan `video: "images/tijdlijn/video.mp4"` en een `foto` als voorbeeldplaatje. Video's werken in de tijdlijn, zaal 1 en Dubai.
+Geef het blokje in `data.js` dan `video: "images/tijdlijn/video.mp4"` en een `foto` als voorbeeldplaatje. Video's werken in de tijdlijn, zaal 1 en Dubai. Voor een film in de bioscoop zet je het bestand in `images/bioscoop/` en voeg je een blokje toe bij `bioscoop.films`.
 
 ## Teksten en tijdlijn
 

@@ -26,7 +26,7 @@ window.MUSEUM = {
   slot: {
     aan: true,
     titel: "Even controleren of jij het bent",
-    vraag: "Welk dier is van ons twee?",
+    vraag: "Welk dier hoort bij ons?",
     hint: "Hint: het is blauw en het heeft vleugels.",
     antwoorden: ["vlinder", "morpho", "butterfly"], // één van deze woorden in het antwoord is genoeg
     knop: "Klopt dit, Sint?",
@@ -47,12 +47,12 @@ window.MUSEUM = {
 
   entree: {
     tekst:
-      "Zes zalen over twee meisjes die negen waren, of misschien tien, en nooit meer uitgepraat raakten. Aanraken mag. Huilen ook, maar denk aan je mascara.",
+      "Zeven zalen over twee meisjes die negen waren, of misschien tien en nooit meer uitgepraat raakten. Aanraken mag. Huilen ook, maar denk aan je mascara.",
     topstuk: {
       foto: "images/entree/topstuk.webp",
       titel: "Saida & Zay",
       jaar: "Het topstuk van de collectie",
-      regel: "Materiaal: 15 jaar vriendschap, 1 bos krullen, oneindig veel make-up",
+      regel: "Materiaal: 15 jaar vriendschap, 1 bos krullen (Saida), oneindig veel make-up",
       alt: "Saida en Zay leunen tegen elkaar op een terras, in een rode en een groene jurk",
       vorm: "staand",
     },
@@ -84,7 +84,7 @@ window.MUSEUM = {
       },
       {
         foto: "images/zaal1/zwart-wit.webp",
-        titel: "Studie in zwart-wit, met krullen",
+        titel: "Studie in zwart-wit met de krullen van Saida",
         jaar: "Uit de snorharenperiode", // CHECK: jaartal
         regel: "Materiaal: hetzelfde oogpotlood, nu met een heel serieus filter",
         alt: "Zwart-witfoto van Saida en Zay met snorharen, Saida houdt haar krullen omhoog",
@@ -109,6 +109,12 @@ window.MUSEUM = {
     tekst: "Nou ja, in vlindervlucht.",
     items: [
       {
+        jaar: "Daarvoor",
+        titel: "Van ver",
+        tekst: "We komen allebei uit Pakistan. Saida uit Oeliatoe, een plek waar zelfs Google Maps eerst even voor moet gaan zitten.", // CHECK: spelling Oeliatoe
+        fotos: [],
+      },
+      {
         jaar: "± 2011", // CHECK
         titel: "De ontmoeting",
         tekst: "We waren negen. Of tien. De historici zijn er nog steeds niet uit, de vriendschap wel.",
@@ -131,7 +137,7 @@ window.MUSEUM = {
         ],
       },
       {
-        jaar: "Zomer in Turkije", // CHECK: jaartal, en of al deze foto's van die reis zijn
+        jaar: "Zomer in Turkije", // CHECK: jaartal en of al deze foto's van die reis zijn
         titel: "Jurkjes, watervallen en maïs",
         tekst: "Overdag bij de waterval, 's avonds onder duizend lampjes. En altijd tijd om even bij te werken in het gras.",
         fotos: [
@@ -156,7 +162,7 @@ window.MUSEUM = {
             foto: "images/tijdlijn/lichtjes.webp",
             titel: "Onder duizend lampjes",
             jaar: "Turkije, bij nacht",
-            regel: "Materiaal: lampjes, water, en een meneer die door het beeld liep",
+            regel: "Materiaal: lampjes, water en een meneer die door het beeld liep",
             alt: "Saida en Zay op een brug onder een gordijn van lichtjes",
             vorm: "staand",
           },
@@ -243,7 +249,7 @@ window.MUSEUM = {
   dubai: {
     titel: "Dubai",
     kort: "Onze favoriete plek",
-    tekst: "Ons Dubai. Hier is het altijd dertig graden en is het licht voor foto's altijd goed.",
+    tekst: "Hier waren we op ons gelukkigst. Hier deden we dua's en soms kwamen ze zo snel uit dat we er stil van werden.",
     fotos: [
       {
         foto: "images/dubai/turquoise-water.webp",
@@ -299,13 +305,20 @@ window.MUSEUM = {
     titel: "De Popster-vleugel",
     kort: "Onze albumhoezen",
     tekst: "In een ander universum verkopen wij stadions uit. In dit universum ook, maar dan in ons hoofd.",
+    // Echte muziek, via de officiële video's op YouTube.
+    // youtube = het stukje na "watch?v=" in de link van de video.
+    muziekTitel: "Zet de plaat maar op",
+    muziek: [
+      { titel: "Narein", artiest: "TUL8TE", youtube: "wfIAhprUwcA" },
+      { titel: "Hattan", artiest: "Majid Al Mohandis", youtube: "qUYOA532kBU" },
+    ],
     albums: [
       {
         foto: "images/popster/popster-1.webp",
-        titel: "Krullen & Code",
+        titel: "Krul & Steil",
         artiest: "Saida & Zay",
-        regel: "Het debuut. Platina in twee huishoudens.",
-        alt: "Cartoon van Saida en Zay als popsterren op de hoes van Krullen & Code",
+        regel: "Het debuut. Saida doet de krullen, Zay het steile werk.",
+        alt: "Cartoon van Saida en Zay als popsterren op de hoes van Krul & Steil",
         kleur: "nacht",
       },
       {
@@ -335,42 +348,54 @@ window.MUSEUM = {
     ],
   },
 
-  // icoon: code, master, ringen, sleutel of vlinder
+  // Staande filmpjes (9:16) werken het mooist. Ze spelen met geluid zodra Saida op start tikt.
+  bioscoop: {
+    titel: "De Bioscoop",
+    kort: "Vier wereldpremières",
+    tekst: "Telefoons mogen aan blijven. Anders hadden we deze films nooit gehad.",
+    nuTeZien: "Nu te zien",
+    start: "Start de film",
+    nogEens: "Nog een keer",
+    films: [
+      {
+        video: "images/bioscoop/bestfriend.mp4",
+        titel: "My beautiful bestfriend",
+        genre: "Romantische film",
+        regel: "Opgenomen in Dubai. Met ondertiteling, want dit moest gewoon gezegd worden.",
+      },
+      {
+        video: "images/bioscoop/snoop.mp4",
+        titel: "Snoop Dogg in the houseee",
+        genre: "Muziekfilm",
+        regel: "Twee vlechten en één gastrol die nog steeds van niets weet.",
+      },
+      {
+        video: "images/bioscoop/denker.mp4",
+        titel: "De Denker",
+        genre: "Kunstfilm",
+        regel: "Vrij naar Rodin. Het origineel kon ook niet zo lang serieus blijven.",
+      },
+      {
+        video: "images/bioscoop/dansen.mp4",
+        titel: "Dansen in het donker",
+        genre: "Actiefilm",
+        regel: "Je ziet bijna niks en toch weet je precies hoe leuk het was.",
+      },
+    ],
+  },
+
+  // Elke reden is een vlinder in de vitrinekast.
   trots: {
     titel: "Muur van Trots",
-    kort: "Waarom ik zo trots ben",
-    tekst: "De jury bestaat uit één persoon en die is niet objectief.",
-    awards: [
-      {
-        icoon: "code",
-        titel: "Engineer in hart en nieren",
-        voor: "Software engineer bij Sogeti",
-        tekst: "Voor het schrijven van code waar andere mensen blij van worden, met nagels waar ik blij van word.",
-      },
-      {
-        icoon: "master",
-        titel: "Master in alles tegelijk",
-        voor: "Een master, naast een baan",
-        tekst: "Voor doorgaan op de avonden dat iedereen al op de bank lag.",
-      },
-      {
-        icoon: "ringen",
-        titel: "Mooiste bruid",
-        voor: "Getrouwd in 2025",
-        tekst: "Unaniem toegekend. De jury kon het door de tranen niet goed zien, maar wist het zeker.",
-      },
-      {
-        icoon: "sleutel",
-        titel: "Sleutel tot geluk",
-        voor: "Een nieuw huis",
-        tekst: "Voor een thuis vol liefde en rust. En vast ook een heel goed verlichte spiegel.",
-      },
-      {
-        icoon: "vlinder",
-        titel: "Oeuvreprijs beste vriendin",
-        voor: "Vijftien jaar, zonder onderbreking",
-        tekst: "Mijn zus, niet van bloed maar van hart. Deze prijs wordt maar één keer uitgereikt.",
-      },
+    kort: "Wat ik je te weinig zeg",
+    tekst: "Een verzamelaar spaart zeldzame vlinders. Ik spaar redenen om trots op je te zijn.",
+    redenen: [
+      { titel: "Je komt van ver", tekst: "Van Oeliatoe naar waar je nu staat. Dat is geen reis, dat is een prestatie." },
+      { titel: "Je bouwt", tekst: "Software engineer bij Sogeti. Jij maakt dingen die gisteren nog niet bestonden." },
+      { titel: "Je blijft leren", tekst: "Een master naast je werk. Ik word al moe als ik het opschrijf." },
+      { titel: "Je durft te dromen", tekst: "En erom te vragen. Kijk eens hoeveel er al is uitgekomen." },
+      { titel: "Je blijft jezelf", tekst: "Krullen los, make-up perfect en altijd helemaal Saida." },
+      { titel: "Je bent mijn zusje", tekst: "Niet van bloed maar van hart. Daar ben ik het allertrotst op." },
     ],
   },
 
@@ -386,9 +411,15 @@ window.MUSEUM = {
         "maar een heel museum — en het staat gewoon hier.",
       ],
       [
+        "We komen van ver, uit Pakistan, allebei,",
+        "maar jij uit Oeliatoe, dat hoort er echt bij.",
+        "Sint zocht op de kaart en zijn paard zocht mee,",
+        "na drie dagen zoeken stonden ze in zee.",
+      ],
+      [
         "Het begon toen we negen waren, of misschien was het tien,",
         "twee meisjes met dromen die niemand kon zien.",
-        "Nu zijn we vijfentwintig, en kijk eens wat er staat:",
+        "Nu zijn we vijfentwintig en kijk eens wat er staat:",
         "een vriendschap die nooit, maar dan ook nooit vergaat.",
       ],
       [
@@ -404,27 +435,27 @@ window.MUSEUM = {
         "dat jij dat zo doet, maakt mij zo trots en zo blij.",
       ],
       [
-        "Vorig jaar trouwde je, ik huilde als een kind,",
-        "nu een nieuw huis, waar je liefde en rust vindt.",
-        "Een nieuw hoofdstuk, een nieuw begin, een nieuwe deur,",
-        "en jij geeft elke kamer meteen al kleur.",
+        "In Dubai waren we zo gelukkig, jij en ik,",
+        "de leukste tijd, een herinnering in elk ogenblik.",
+        "We deden er dua's, heel stil en oprecht",
+        "en soms is het stiekem eng: zo snel werden dromen echt.",
       ],
       [
-        "En Dubai, ons Dubai, waar de zon nooit verdwijnt,",
-        "waar elke herinnering nog steeds voor ons schijnt.",
-        "Inshallah gaan we samen, de koffers al klaar,",
-        "want samen op reis is het mooist van het jaar.",
+        "En die blauwe vlinder, jij weet waar hij voor staat,",
+        "voor groeien, voor vliegen, hoe ver je ook gaat.",
+        "Zijn blauw is geen verf maar licht dat hij vindt,",
+        "zo straalt ook de band die ons al zo lang verbindt.",
       ],
       [
-        "En die blauwe vlinder, die is van ons twee,",
-        "waar ik ook ben, ik neem jou altijd mee.",
-        "Een vlinder verandert en groeit telkens weer,",
-        "net als wij samen — elk jaar een beetje meer.",
+        "Je kunt hem niet vasthouden, alleen naast hem staan,",
+        "hem zien openvouwen en hem laten gaan.",
+        "Zo zijn wij ook samen: ik laat je vrij",
+        "en toch vlieg je altijd het dichtst aan mijn zij.",
       ],
       [
-        "Dus Saida, mijn zus, niet van bloed maar van hart,",
+        "Dus Saida, mijn zusje, niet van bloed maar van hart,",
         "dit museum bewaart ons, vanaf onze start.",
-        "Ik ben zó trots op jou, en ik hou van je, meid,",
+        "Ik ben zó trots op jou en ik hou van je, meid,",
         "voor nu en voor later, voor altijd, altijd. 💙",
       ],
     ],
