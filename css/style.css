@@ -89,6 +89,18 @@ button { cursor: pointer; }
 .vraag .hint { font-size: 15px; color: #4b4a63; margin-bottom: 14px; }
 .vraag .fout { color: #a3123a; font-weight: 500; margin-bottom: 12px; }
 .vraag .knop { width: 100%; }
+.cadeau { position: relative; overflow: hidden; margin-top: 8px; padding-left: 54px; }
+.cadeau::before { content: ""; position: absolute; inset: 0 auto 0 22px; width: 14px; background: linear-gradient(90deg, var(--elektrisch), var(--turkoois) 50%, var(--elektrisch)); opacity: .85; }
+.cadeau .stempel { display: inline-block; margin: 0 0 12px; padding: 3px 10px; border: 3px solid #b0123f; border-radius: 6px; color: #b0123f; font: 700 12px var(--tekst); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-4deg); opacity: .85; }
+.cadeau h1 { text-wrap: balance; }
+.cadeau .stappen { margin: 0 0 14px; padding-left: 22px; list-style: decimal; display: grid; gap: 8px; font-size: 17px; }
+.cadeau .stappen li::marker { font: 700 17px var(--titel); color: var(--goud-diep); }
+.cadeau .hints p { margin: 0 0 8px; padding: 8px 12px; background: #fff; border-left: 3px solid var(--goud); border-radius: 0 4px 4px 0; font-size: 16px; animation: hint-in .5s both; }
+.cadeau .hint-knop { margin: 0 0 18px; padding: 6px 0; min-height: 44px; border: 0; background: none; color: var(--kobalt); font: 500 16px var(--tekst); text-decoration: underline; text-underline-offset: 4px; }
+.cadeau input { text-transform: uppercase; letter-spacing: .25em; text-align: center; font-weight: 500; }
+.schud { animation: schud .45s; }
+@keyframes schud { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+@keyframes hint-in { from { opacity: 0; transform: translateY(6px); } }
 
 /* Vaste balk ------------------------------------------------- */
 .balk { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--goot); height: 52px; background: var(--nacht); color: #fff; }

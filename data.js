@@ -1,5 +1,5 @@
 /*
-  HET SAIDA & ZAY VRIENDSCHAPSMUSEUM: alle teksten en foto's
+  HET SAIDA & ZAYNAB VRIENDSCHAPSMUSEUM: alle teksten en foto's
   ----------------------------------------------------------
   Dit is het enige bestand dat je hoeft aan te passen.
 
@@ -19,18 +19,33 @@
   Zoek op "CHECK" voor de plekken waar ik een jaartal of detail niet zeker wist.
 */
 window.MUSEUM = {
-  naam: "Het Saida & Zay Vriendschapsmuseum",
+  naam: "Het Saida & Zaynab Vriendschapsmuseum",
 
-  // De vraag aan de deur. Zet aan op false om hem over te slaan.
-  // Dit is GEEN echte beveiliging, zie README.
+  // De cadeaupagina: eerst raden voor wie het is, dan de code van de Sint.
+  // Zet aan op false om hem over te slaan. Dit is GEEN echte beveiliging, zie README.
   slot: {
     aan: true,
-    titel: "Even controleren of jij het bent",
-    vraag: "Welk dier hoort bij ons?",
-    hint: "Hint: het is blauw en het heeft vleugels.",
-    antwoorden: ["vlinder", "morpho", "butterfly"], // één van deze woorden in het antwoord is genoeg
-    knop: "Klopt dit, Sint?",
-    fout: "De Piet aan de deur schudt zijn hoofd. Probeer het nog eens.",
+    tabTitel: "Niet openen! 🎁",        // wat er in het tabblad staat tot de code klopt
+    stempel: "Niet openen",
+    titel: "Wacht! Dit cadeau mag nog niet open.",
+    stappen: [
+      "Lees dit hardop voor zodat iedereen het hoort.",
+      "Raad samen voor wie dit cadeau is. Iedereen mag een gok doen.",
+      "Goed geraden? Dan fluistert de Sint je de geheime code toe. Zonder code blijft dit cadeau dicht.",
+    ],
+    hintKnop: "Help, geef ons een hint",
+    hints: [
+      "Deze persoon heeft meer kwastjes dan een schilder, maar heeft nog nooit een muur geverfd.",
+      "Als deze persoon door een deur loopt, komt haar haar meestal twee seconden later binnen.",
+      "Deze persoon heeft een dubbele baan: overdag aan het werk, 's avonds 'even' studeren tot middernacht.",
+    ],
+    geenHints: "Meer hints zijn er niet. Jullie kunnen dit!",
+    label: "Geheime code van de Sint",
+    knop: "Open het cadeau",
+    fout: "Die code klopt niet. Niet valsspelen, eerst raden!",
+    // De code zelf staat hier niet, alleen een vingerafdruk ervan. Een nieuwe code?
+    // Open de site, typ in de console museumCode("NIEUWECODE") en plak de uitkomst hier.
+    code: "1cs8ulg",
   },
 
   kaartje: {
@@ -50,10 +65,10 @@ window.MUSEUM = {
       "Zeven zalen over twee meisjes die negen waren, of misschien tien en nooit meer uitgepraat raakten. Aanraken mag. Huilen ook, maar denk aan je mascara.",
     topstuk: {
       foto: "images/entree/topstuk.webp",
-      titel: "Saida & Zay",
+      titel: "Saida & Zaynab",
       jaar: "Het topstuk van de collectie",
       regel: "Materiaal: 15 jaar vriendschap, 1 bos krullen (Saida), oneindig veel make-up",
-      alt: "Saida en Zay leunen tegen elkaar op een terras, in een rode en een groene jurk",
+      alt: "Saida en Zaynab leunen tegen elkaar op een terras, in een rode en een groene jurk",
       vorm: "staand",
     },
     plattegrond: "Plattegrond",
@@ -70,7 +85,7 @@ window.MUSEUM = {
         titel: "Het allereerste begin",
         jaar: "± 2011",
         regel: "Materiaal: twee meisjes, dromen die niemand kon zien",
-        alt: "Saida en Zay toen ze negen of tien jaar oud waren",
+        alt: "Saida en Zaynab toen ze negen of tien jaar oud waren",
         vorm: "liggend",
       },
       {
@@ -78,7 +93,7 @@ window.MUSEUM = {
         titel: "Twee katten in het wild",
         jaar: "Uit de snorharenperiode", // CHECK: jaartal
         regel: "Materiaal: oogpotlood, rode lippenstift, nul schaamte",
-        alt: "Saida en Zay met getekende snorharen, klauwend naar de camera",
+        alt: "Saida en Zaynab met getekende snorharen, klauwend naar de camera",
         vorm: "liggend",
         focus: "50% 100%",
       },
@@ -87,7 +102,7 @@ window.MUSEUM = {
         titel: "Studie in zwart-wit met de krullen van Saida",
         jaar: "Uit de snorharenperiode", // CHECK: jaartal
         regel: "Materiaal: hetzelfde oogpotlood, nu met een heel serieus filter",
-        alt: "Zwart-witfoto van Saida en Zay met snorharen, Saida houdt haar krullen omhoog",
+        alt: "Zwart-witfoto van Saida en Zaynab met snorharen, Saida houdt haar krullen omhoog",
         vorm: "liggend",
       },
       {
@@ -111,7 +126,7 @@ window.MUSEUM = {
       {
         jaar: "Daarvoor",
         titel: "Van ver",
-        tekst: "We komen allebei uit Pakistan. Saida uit Oeliatoe, een plek waar zelfs Google Maps eerst even voor moet gaan zitten.", // CHECK: spelling Oeliatoe
+        tekst: "We komen allebei uit Afghanistan. Saida uit Oeliatoe, een plek waar zelfs Google Maps eerst even voor moet gaan zitten.", // CHECK: spelling Oeliatoe
         fotos: [],
       },
       {
@@ -131,7 +146,7 @@ window.MUSEUM = {
             titel: "Haar in de wind",
             jaar: "3 augustus 2021",
             regel: "Materiaal: zonsondergang, rotsen, 5 seconden video",
-            alt: "Saida en Zay zitten op een bergrand en kijken naar de zonsondergang",
+            alt: "Saida en Zaynab zitten op een bergrand en kijken naar de zonsondergang",
             vorm: "breed",
           },
         ],
@@ -146,7 +161,7 @@ window.MUSEUM = {
             titel: "Stippen en bloemen bij de waterval",
             jaar: "Turkije",
             regel: "Materiaal: twee jurken, twee flesjes water, heel veel waterval",
-            alt: "Saida en Zay voor een waterval, in een stippenjurk en een blauwe bloemenjurk",
+            alt: "Saida en Zaynab voor een waterval, in een stippenjurk en een blauwe bloemenjurk",
             vorm: "staand",
           },
           {
@@ -154,7 +169,7 @@ window.MUSEUM = {
             titel: "Portret met maïskolven",
             jaar: "Turkije, bij nacht",
             regel: "Materiaal: gegrilde maïs, vastgehouden als een handtas",
-            alt: "Saida en Zay met gegrilde maïskolven voor een verlichte haven",
+            alt: "Saida en Zaynab met gegrilde maïskolven voor een verlichte haven",
             vorm: "staand",
             focus: "50% 70%",
           },
@@ -163,7 +178,7 @@ window.MUSEUM = {
             titel: "Onder duizend lampjes",
             jaar: "Turkije, bij nacht",
             regel: "Materiaal: lampjes, water en een meneer die door het beeld liep",
-            alt: "Saida en Zay op een brug onder een gordijn van lichtjes",
+            alt: "Saida en Zaynab op een brug onder een gordijn van lichtjes",
             vorm: "staand",
           },
           {
@@ -171,7 +186,7 @@ window.MUSEUM = {
             titel: "Het atelier in de openlucht",
             jaar: "Turkije",
             regel: "Materiaal: gras, spiegeltje, kwast, gouden licht",
-            alt: "Saida en Zay op de rug gezien in het gras, een van hen werkt haar make-up bij",
+            alt: "Saida en Zaynab op de rug gezien in het gras, een van hen werkt haar make-up bij",
             vorm: "staand",
             focus: "50% 75%",
           },
@@ -187,7 +202,7 @@ window.MUSEUM = {
             titel: "Pauze op de fiets",
             jaar: "Een zonnige dag",
             regel: "Materiaal: 1 fiets, 2 vriendinnen, weinig gefietst",
-            alt: "Selfie van Saida en Zay in het park, Zay leunt op het stuur van een fiets",
+            alt: "Selfie van Saida en Zaynab in het park, Zaynab leunt op het stuur van een fiets",
             vorm: "liggend",
           },
           {
@@ -195,7 +210,7 @@ window.MUSEUM = {
             titel: "Dubbel zelfportret in ronde spiegel",
             jaar: "",
             regel: "Materiaal: twee telefoons, want één hoek is geen hoek",
-            alt: "Saida en Zay maken allebei een foto in een grote ronde spiegel",
+            alt: "Saida en Zaynab maken allebei een foto in een grote ronde spiegel",
             vorm: "staand",
             focus: "50% 45%",
           },
@@ -204,7 +219,7 @@ window.MUSEUM = {
             titel: "Overleg op het toilet",
             jaar: "",
             regel: "Materiaal: geel linnen, groen hoesje, vergadering van drie kwartier",
-            alt: "Spiegelselfie van Saida in het geel en Zay in het groen",
+            alt: "Spiegelselfie van Saida in het geel en Zaynab in het groen",
             vorm: "staand",
             focus: "50% 70%",
           },
@@ -256,7 +271,7 @@ window.MUSEUM = {
         titel: "Twee dames aan turquoise water",
         jaar: "Dubai, overdag", // CHECK: jaartal
         regel: "Materiaal: zon, zijde, twee flesjes water",
-        alt: "Selfie van Saida en Zay bij het turquoise water met de skyline van Dubai",
+        alt: "Selfie van Saida en Zaynab bij het turquoise water met de skyline van Dubai",
         vorm: "liggend",
       },
       {
@@ -264,7 +279,7 @@ window.MUSEUM = {
         titel: "De slappe lach",
         jaar: "Souk Al Bahar",
         regel: "Niet geposeerd. Oké, de eerste dertig wel.",
-        alt: "Saida en Zay lachen naar elkaar voor Souk Al Bahar",
+        alt: "Saida en Zaynab lachen naar elkaar voor Souk Al Bahar",
         vorm: "staand",
         focus: "50% 45%",
       },
@@ -273,7 +288,7 @@ window.MUSEUM = {
         titel: "Nacht in paars en groen",
         jaar: "Souk Al Bahar",
         regel: "Materiaal: chiffon, gouden lampjes, twee tassen met een eigen agenda",
-        alt: "Saida in het paars en Zay in het groen voor de verlichte Souk Al Bahar",
+        alt: "Saida in het paars en Zaynab in het groen voor de verlichte Souk Al Bahar",
         vorm: "staand",
         focus: "50% 70%",
       },
@@ -282,7 +297,7 @@ window.MUSEUM = {
         titel: "Dansende skyline",
         jaar: "Dubai, bij nacht",
         regel: "Bewogen foto, onbewogen vriendschap",
-        alt: "Saida en Zay aan het water, met de lichten van de skyline als bewogen strepen",
+        alt: "Saida en Zaynab aan het water, met de lichten van de skyline als bewogen strepen",
         vorm: "staand",
         focus: "50% 85%",
       },
@@ -291,7 +306,7 @@ window.MUSEUM = {
         titel: "Dame met roos, dame met parfum",
         jaar: "Dubai, in de mall",
         regel: "Materiaal: 1 rode roos, 1 tas parfum, 0 spijt",
-        alt: "Spiegelfoto in een mall: Zay met een rode roos, Saida met een tas parfum",
+        alt: "Spiegelfoto in een mall: Zaynab met een rode roos, Saida met een tas parfum",
         vorm: "staand",
         focus: "50% 85%",
       },
@@ -316,17 +331,17 @@ window.MUSEUM = {
       {
         foto: "images/popster/popster-1.webp",
         titel: "Krul & Steil",
-        artiest: "Saida & Zay",
-        regel: "Het debuut. Saida doet de krullen, Zay het steile werk.",
-        alt: "Cartoon van Saida en Zay als popsterren op de hoes van Krul & Steil",
+        artiest: "Saida & Zaynab",
+        regel: "Het debuut. Saida doet de krullen, Zaynab het steile werk.",
+        alt: "Cartoon van Saida en Zaynab als popsterren op de hoes van Krul & Steil",
         kleur: "nacht",
       },
       {
         foto: "images/popster/popster-2.webp",
         titel: "Inshallah (Dubai Remix)",
-        artiest: "Saida & Zay",
+        artiest: "Saida & Zaynab",
         regel: "Met de zomerhit: Koffers Al Klaar",
-        alt: "Cartoon van Saida en Zay als popsterren op de hoes van Inshallah",
+        alt: "Cartoon van Saida en Zaynab als popsterren op de hoes van Inshallah",
         kleur: "goud",
       },
       {
@@ -340,9 +355,9 @@ window.MUSEUM = {
       {
         foto: "images/popster/popster-4.webp",
         titel: "Zero Bugs (Live)",
-        artiest: "Saida & Zay",
+        artiest: "Saida & Zaynab",
         regel: "Live opgenomen. In productie. Op vrijdag.",
-        alt: "Cartoon van Saida en Zay als popsterren op de hoes van Zero Bugs",
+        alt: "Cartoon van Saida en Zaynab als popsterren op de hoes van Zero Bugs",
         kleur: "turkoois",
       },
     ],
@@ -401,7 +416,7 @@ window.MUSEUM = {
 
   gedicht: {
     titel: "Het Gedicht",
-    kort: "Van Sint, via Zay",
+    kort: "Van Sint, via Zaynab",
     tekst: "Ga even zitten op het bankje in het midden van de zaal.",
     strofes: [
       [
@@ -411,7 +426,7 @@ window.MUSEUM = {
         "maar een heel museum — en het staat gewoon hier.",
       ],
       [
-        "We komen van ver, uit Pakistan, allebei,",
+        "We komen van ver, uit Afghanistan, allebei,",
         "maar jij uit Oeliatoe, dat hoort er echt bij.",
         "Sint zocht op de kaart en zijn paard zocht mee,",
         "na drie dagen zoeken stonden ze in zee.",
@@ -467,7 +482,7 @@ window.MUSEUM = {
     gastenboekTitel: "Uit het gastenboek",
     gastenboek: [
       { tekst: "Mooier dan mijn eigen paleis. Het paard wilde niet meer weg.", naam: "Sint" },
-      { tekst: "Beste museum ooit. Ik ben wel de maker, maar toch.", naam: "Zay" },
+      { tekst: "Beste museum ooit. Ik ben wel de maker, maar toch.", naam: "Zaynab" },
       { tekst: "Deze regel is voor jou. App me wat je hier zou schrijven.", naam: "Saida" },
     ],
   },

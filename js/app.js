@@ -71,7 +71,7 @@
     { id: "gedicht", data: M.gedicht },
   ];
 
-  $(".merk").innerHTML = `${vlinder()}<span>Saida & Zay</span>`;
+  $(".merk").innerHTML = `${vlinder()}<span>Saida & Zaynab</span>`;
 
   $("#zalen").innerHTML = `
     <section class="zaal donker" id="entree">
@@ -356,32 +356,60 @@
   const balie = $("#balie");
   const museum = $("#museum");
   const onthoud = {
-    lees: () => { try { return localStorage.getItem("museum-vraag") === "goed"; } catch { return false; } },
-    zet: () => { try { localStorage.setItem("museum-vraag", "goed"); } catch { /* privévenster */ } },
+    lees: () => { try { return localStorage.getItem("museum-code") === M.slot.code; } catch { return false; } },
+    zet: () => { try { localStorage.setItem("museum-code", M.slot.code); } catch { /* privévenster */ } },
   };
+
+  // Een vingerafdruk van de code (FNV-1a), zodat hij niet leesbaar in data.js staat.
+  function vingerafdruk(tekst) {
+    let h = 2166136261;
+    for (const c of "morpho:" + tekst.toUpperCase().replace(/\s+/g, "")) {
+      h ^= c.codePointAt(0);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+  window.museumCode = (code) => vingerafdruk(String(code));
 
   function toonVraag() {
     const s = M.slot;
+    document.title = s.tabTitel;
+    let hint = 0;
     balie.innerHTML = `
-      <form class="vraag" autocomplete="off">
+      <form class="vraag cadeau" autocomplete="off">
+        <p class="stempel" aria-hidden="true">${esc(s.stempel)}</p>
         <h1>${esc(s.titel)}</h1>
-        <label for="antwoord">${esc(s.vraag)}</label>
-        <input id="antwoord" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="hint">
-        <p class="hint" id="hint">${esc(s.hint)}</p>
+        <ol class="stappen">${s.stappen.map((st) => `<li>${esc(st)}</li>`).join("")}</ol>
+        <div class="hints" aria-live="polite"></div>
+        <button type="button" class="hint-knop">${esc(s.hintKnop)}</button>
+        <label for="antwoord">${esc(s.label)}</label>
+        <input id="antwoord" type="text" autocapitalize="characters" autocorrect="off" spellcheck="false" required maxlength="20">
         <p class="fout" role="alert" hidden></p>
         <button class="knop">${esc(s.knop)}</button>
       </form>`;
+    const veld = $("#antwoord");
+    const hintKnop = $(".hint-knop", balie);
+    hintKnop.onclick = () => {
+      const p = document.createElement("p");
+      p.textContent = hint < s.hints.length ? `Hint ${hint + 1}: ${s.hints[hint]}` : s.geenHints;
+      $(".hints", balie).append(p);
+      hint++;
+      if (hint > s.hints.length) hintKnop.hidden = true;
+    };
     $("form", balie).onsubmit = (e) => {
       e.preventDefault();
-      const antwoord = $("#antwoord").value.toLowerCase();
-      if (s.antwoorden.some((a) => antwoord.includes(a.toLowerCase()))) {
+      if (vingerafdruk(veld.value) === s.code) {
         onthoud.zet();
+        document.title = M.naam;
         toonKaartje(true);
       } else {
         const fout = $(".fout", balie);
         fout.textContent = s.fout;
         fout.hidden = false;
-        $("#antwoord").select();
+        veld.classList.remove("schud");
+        void veld.offsetWidth;
+        veld.classList.add("schud");
+        veld.select();
       }
     };
   }
@@ -419,7 +447,7 @@
   }
 
   if (M.slot.aan && !onthoud.lees()) toonVraag();
-  else toonKaartje(false);
+  else { document.title = M.naam; toonKaartje(false); }
 
   // ---------- Easter eggs ----------
 

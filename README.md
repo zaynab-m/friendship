@@ -1,4 +1,4 @@
-# Het Saida & Zay Vriendschapsmuseum
+# Het Saida & Zaynab Vriendschapsmuseum
 
 Een Sinterklaascadeau in de vorm van een website. Gewone HTML, CSS en JavaScript: geen installatie, geen build, geen backend.
 
@@ -45,7 +45,7 @@ Om de vraag aan de deur opnieuw te zien: open de pagina in een privévenster.
      titel: "Zand in alles",
      jaar: "2024",
      regel: "Materiaal: zee, zon, zand in de tas tot op heden",
-     alt: "Saida en Zay op het strand",
+     alt: "Saida en Zaynab op het strand",
      vorm: "staand",        // staand, liggend, vierkant of breed
      focus: "50% 30%",      // optioneel: welk stuk in beeld blijft
    },
@@ -75,7 +75,7 @@ Alles staat in `data.js`. Een mijlpaal toevoegen is een blok kopiëren in `tijdl
 
 ## Privacy: lees dit voor je hem online zet
 
-- De vraag aan de deur is **geen echte beveiliging**. Het antwoord staat leesbaar in `data.js` en wie de link van een foto heeft, kan die gewoon openen. Het houdt alleen toevallige bezoekers tegen. Uitzetten: `slot.aan: false`.
+- De cadeaupagina met de geheime code is **geen echte beveiliging**. In `data.js` staat alleen een vingerafdruk van de code, maar wie de bronbestanden leest of de link van een foto heeft, komt er toch bij. Het houdt alleen nieuwsgierige gasten tegen. Nieuwe code: open de site, typ in de console `museumCode("NIEUWECODE")` en zet de uitkomst bij `slot.code`. Uitzetten: `slot.aan: false`.
 - `noindex` en `robots.txt` vragen zoekmachines om weg te blijven. Nette zoekmachines doen dat, maar het is geen slot.
 - Houd de GitHub-repository **privé**. In een openbare repo kan iedereen alle foto's zien, ook oude versies.
 - Deel de link alleen met Saida en kies een adres dat niet te raden is.
